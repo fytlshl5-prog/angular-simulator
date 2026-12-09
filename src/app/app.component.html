@@ -1,60 +1,156 @@
-<header class="header">
-  <div class="container">
-    <div class="header__logo">
-      <img src="./images/mountin-icon.png" alt="Logo" />
-      <p class="header__company">{{ companyName }}</p>
+<p *ngIf="isLoading" class="loader-screen">
+  Загрузка страницы...
+  <img src="./images/loader.png" alt="Загрузка" class="loader-icon" />
+</p>
+
+<div *ngIf="!isLoading">
+  <header class="header">
+    <div class="container__header">
+      <div class="header__logo">
+        <img src="./images/mountin-icon.png" alt="Logo" />
+        <p class="header__company">{{ companyName }}</p>
+      </div>
+
+      <div class="header__nav">
+        <a class="a" href="#">Главная</a>
+        <a class="a" href="#">Про гида</a>
+        <a class="a" href="#">Программа тура</a>
+        <a class="a" href="#">Стоимость</a>
+        <a class="a" href="#">Блог</a>
+        <a class="a" href="#">Контакты</a>
+      </div>
+      <div class="header__btns">
+        <button class="header__btn">Консультация</button>
+      </div>
     </div>
+    <div class="container-task">
+      <p *ngIf="isElementVisible">{{ currentDate.toLocaleString('ru-RU') }}</p>
 
-    <div class="header__nav">
-      <a class="a" href="#">Главная</a>
-      <a class="a" href="#">Про гида</a>
-      <a class="a" href="#">Программа тура</a>
-      <a class="a" href="#">Стоимость</a>
-      <a class="a" href="#">Блог</a>
-      <a class="a" href="#">Контакты</a>
+      <div *ngIf="!isElementVisible" class="counter">
+        <button (click)="decrementCount()" [disabled]="count === 0">-</button>
+        <span>{{ count }}</span>
+        <button (click)="incrementCount()">+</button>
+      </div>
+
+      <button (click)="toggleElementVisibility()">
+        {{ isElementVisible ? 'Показать кликер' : 'Показать таймер' }}
+      </button>
     </div>
+  </header>
 
-    <div class="header__btns">
-      <button class="header__btn">Консультация</button>
+  <section class="main-info">
+    <div class="banner">
+      <h1 class="main-info-title">Насладись прогулкой в горах с командой единомышленников</h1>
+
+      <div class="conteiner-form">
+        <form class="main-info__form">
+          <div class="main-info__field">
+            <select class="main-info__control" name="city" id="city-select" [(ngModel)]="location">
+              <option value="">Локация для тура</option>
+              <option value="kavkaz">Северный Кавказ</option>
+              <option value="altai">Горный Алтай</option>
+              <option value="hibini">Хибины</option>
+              <option value="ergaki">Ергаки</option>
+            </select>
+            <label for="city-select" class="main-label">выберите из списка</label>
+          </div>
+
+          <div class="main-info__field">
+            <input
+              class="main-info__control"
+              required
+              name="date"
+              id="date-select"
+              data-text="Дата похода"
+              type="date"
+              [(ngModel)]="date"
+            />
+            <label for="date-select" class="main-label">укажите дату</label>
+          </div>
+
+          <div class="main-info__field">
+            <select
+              class="main-info__control"
+              name="people"
+              id="people-select"
+              [(ngModel)]="participants"
+            >
+              <option value="">Участники</option>
+              <option value="4">4 человека</option>
+              <option value="6">6 человек</option>
+              <option value="10">10 человек</option>
+            </select>
+            <label class="main-label" for="people-select">выберите из списка</label>
+          </div>
+
+          <button
+            class="main-btn"
+            [disabled]="!location || !date || !participants"
+            (click)="increment()"
+          >
+            Найти программу
+          </button>
+        </form>
+      </div>
+      <div class="container-task">
+        <input
+          class="main-info__control"
+          type="text"
+          [(ngModel)]="inputValue"
+          placeholder="Живой инпут     -------------- >"
+        />
+        <span class="white-text fs-16">Ваш текст: {{ inputValue }}</span>
+      </div>
     </div>
-  </div>
-</header>
+  </section>
 
-<section class="main-info">
-  <div class="banner">
-    <h1 class="main-info-title">Насладись прогулкой в горах с командой единомышленников</h1>
+  <section class="tour-program__section">
+    <div class="tour-program__container">
+      <div class="tour-program__content">
+        <img class="tour-program__img" src="./images/tour-program_img1.jpg" alt="Tour Program" />
+        <img class="tour-program__img2" src="./images/tour-program_img2.jpg" alt="Tour Program" />
+      </div>
 
-    <div class="conteiner-form">
-      <form class="main-info__form">
-        <div class="main-info__field">
-          <select class="main-info__control" name="city" id="city-select">
-            <option value="">Локация для тура</option>
-            <option value="kavkaz">Северный Кавказ</option>
-            <option value="altai">Горный Алтай</option>
-            <option value="hibini">Хибины</option>
-            <option value="ergaki">Ергаки</option>
-          </select>
-          <label for="city-select" class="main-label">выберите из списка</label>
+      <div class="tour-program__info">
+        <h3 class="yellow-text fs-24 semi-bold">о нашем походе</h3>
+        <h2 class="title-info">Исследуйте все горные массивы мира вместе с нами</h2>
+        <p class="semi-bold fs-18 mrg-40">
+          Его корни уходят в один фрагмент классической латыни 45 года н.э., то есть более двух
+          тысячелетий назад. Ричард МакКлинток, профессор латыни из колледжа Hampden-Sydney, штат
+          Вирджиния, взял одно из самых странных слов в Lorem Ipsum, "consectetur"и занялся его
+          поисками в классической латинской литературе.
+        </p>
+        <button class="main-btn">Программа тура</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="best-program__section">
+    <div class="best-program__content">
+      <h3 class="yellow-text fs-24 semi-bold">наше предложение</h3>
+      <h2 class="fs-32 bold">Лучшие программы для тебя</h2>
+      <p class="semi-bold fs-18 mrg-40">
+        Его корни уходят в один фрагмент классической латыни 45 года н.э., то есть более двух
+        тысячелетий назад. Ричард МакКлинток, профессор латыни из колледжа.
+      </p>
+
+      @for (service of services; track service.id) {
+        <div class="best-program__info">
+          <img [src]="service.icon" [alt]="service.title" />
+          <div class="detailed-program">
+            <h2 class="fs-18">{{ service.title }}</h2>
+            <p class="fs-14">{{ service.description }}</p>
+          </div>
         </div>
-
-        <div class="main-info__field">
-          <input class="main-info__control" required data-text="Дата похода" type="date" />
-          <label for="date-select" class="main-label">укажите дату</label>
-        </div>
-
-        <div class="main-info__field">
-          <select class="main-info__control" name="people" id="people-select">
-            <option value="">Участники</option>
-            <option value="4">4 человека</option>
-            <option value="6">6 человек</option>
-            <option value="10">10 человек</option>
-          </select>
-          <label class="main-label" for="people-select">выберите из списка</label>
-        </div>
-
-        <button class="main-btn">Найти программу</button>
-      </form>
+      }
+      <button class="main-btn">Стоимость программ</button>
     </div>
-  </div>
-</section>
-+
+
+    <div class="imgs-content">
+      <img class="main-icon1" src="./images/drink.jpg" alt="" />
+      <img class="main-icon2" src="./images/man-mount.jpg" alt="" />
+      <img class="main-icon3" src="./images/car-man.jpg" alt="" />
+      <img class="main-icon4" src="./images/scenery.jpg" alt="" />
+    </div>
+  </section>
+</div>
