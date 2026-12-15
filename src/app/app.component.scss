@@ -2,10 +2,16 @@
 @import url(styles/main-info.scss);
 @import url(styles/best-program.scss);
 @import url(styles/tour-program.scss);
+@import url(styles/direction.scss);
+@import url(styles/travel-blog.scss);
+@import './styles/message.scss';
 
 
-
-
+.mini-title {
+    font-size: 24px;
+    font-weight: 400;
+    color: var(--secondary-color);
+}
 .main-btn {
   transition: transform 0.3s ease,
               box-shadow 0.3s ease,
@@ -18,7 +24,7 @@
   box-shadow: 0 8px 20px rgba(74, 144, 226, 0.3);
   background: linear-gradient(45deg, #3a80d2, #1c4aa0);
 }
-    .title-info {
+    .title-section {
         font-weight: 800;
         font-size: 32px;
         line-height: 120%;
@@ -37,40 +43,83 @@
 }
 
 .main-icon1 {
-    width: 250px;
-    height: 250px;
     border-top-right-radius: 50px;
     border-bottom-left-radius: 50px ;
     margin: 0px 4px 4px 0px;
+    object-fit: cover; 
 }
 .main-icon2 {
-    width: 250px;
-    height: 250px;
     border-top-left-radius: 50px;
     border-bottom-right-radius: 50px ;
     margin: 0px 0px 3px 4px;
+    object-fit: cover; 
 }
 
 .main-icon3 {
-    width: 250px;
-    height: 250px;
     border-top-left-radius: 50px;
     border-bottom-right-radius: 50px ;
     margin: 3px 4px 0px 0px;
+    object-fit: cover; 
 }
 .main-icon4 {
-    width: 250px;
-    height: 250px;
     border-top-right-radius: 50px;
     border-bottom-left-radius: 50px ;
     margin: 4px 0px 0px 4px;
+    object-fit: cover; 
+}
+.loader-screen{
+display: grid;
+place-content: center;
+justify-items: center;
+min-height: 100vh;
+font-size: 32px;
+gap: 12px;
 }
 
+
+.loader-icon {
+    width: 51px;
+    height: 51px;
+    display: block;
+    animation: spin 1.2s linear infinite;
+}
+
+    .main-label {
+        padding: 0 0 0 10px;
+        font-weight: 400;
+        size: 14px;
+        line-height: 250%;
+        color: var(--unverse-color);
+    }
+    .main-btn {
+        width: 213px;
+        height: 52px;
+        border-radius: 4px;
+        background-color: #1A3E3E;
+        color: var(--unverse-color);
+        border-radius: #00000000;
+        cursor: pointer;  
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+    .main-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    }
+
+
+
 .container-task {
-width: 254px;
-height: 52px;
-display: flex;
-flex: space-between;
-gap: 10px;
-padding: 0 0 0 30px;
+    width: 654px;
+    height: 52px;
+    display: flex;
+    border: none;
+    gap: 10px;
+    margin: 0 460px 0 0px;
+}
+
+.container-ClickTaimer {
+    position: absolute;
+    top: 40px;
+    right: 60px;
 }
