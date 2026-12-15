@@ -2,13 +2,25 @@
 @use './normalize.scss';
 * {
     font-family: 'Nunito Sans';
+    margin: 0;
+    padding: 0; 
+    box-sizing: border-box;
 }
 
-.container {
+.tour-program__section {
+    background-color: #ffff;
+    width: 1920px;
+    height: 730px;
+}
+
+.tour-program__container {
+    height: 526px;
+    position: absolute;
+    width: 100%;
     display: flex;
-    justify-content: space-between;
-    width: 1180px;
-    height: 60px;
+    justify-content: center;
+    align-items: center;
+    margin-top: 110px;
 }
 
 :root {
@@ -17,3 +29,107 @@
     --secondary-color: #F2BE22;
 }
 
+.loader-screen{
+display: grid;
+place-content: center;
+justify-items: center;
+min-height: 100vh;
+font-size: 32px;
+gap: 12px;
+}
+
+
+.loader-icon {
+    width: 51px;
+    height: 51px;
+    display: block;
+    animation: spin 1.2s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+    select {
+        color: var(--unverse-color);
+    }
+
+    select option {
+        color: var(--primary-color);
+        background-color: var(--unverse-color);
+    }
+
+
+    .main-label {
+        padding: 0 0 0 10px;
+        font-weight: 400;
+        size: 14px;
+        line-height: 250%;
+        color: var(--unverse-color);
+    }
+    .main-btn {
+        width: 213px;
+        height: 52px;
+        border-radius: 4px;
+        background-color: #1A3E3E;
+        color: var(--unverse-color);
+        border-radius: #00000000;
+        cursor: pointer;  
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+    .main-btn:hover {
+      /* ДОБАВЛЕНО: приподнимание кнопки при наведении */
+      transform: translateY(-3px);
+      /* ДОБАВЛЕНО: усиление тени при наведении */
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    }
+
+
+
+.white-text {
+    color: var(--unverse-color);
+}
+.yellow-text {
+    color: var(--secondary-color);
+}
+
+.fs-14 {
+    font-size: 14px;
+}
+
+.fs-18 {
+    font-size: 18px;
+}
+
+.fs-20 {
+    font-size: 20px;
+}
+
+.fs-24 {
+    font-size: 24px;
+}
+
+.fs-32 {
+    font-size: 32px;
+}
+
+.bold {
+    font-weight: 800;
+}
+
+.semi-bold {
+    font-weight: 400;
+}
+.mrg-40 {
+    margin: 40px 0 40px 0px;
+}
+.mrg-botton {
+    margin-bottom: 40px;
+}

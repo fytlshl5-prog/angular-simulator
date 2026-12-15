@@ -27,4 +27,4 @@ export class Collection<T> {
             this.items[index] = newItem
     }
 
-}
+}  
