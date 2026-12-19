@@ -1,6 +1,6 @@
 export interface IServe {
     id: number;
-    icon: string,
+    icon: string;
     title: string;
     description: string
 }

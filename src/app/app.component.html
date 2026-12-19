@@ -23,7 +23,11 @@
         <button class="header__btn">Консультация</button>
       </div>
     </div>
-    <div class="container-task">
+
+    <div class="container-ClickTaimer">
+      <button (click)="toggleElementVisibility()">
+        {{ isElementVisible ? 'Показать кликер' : 'Показать таймер' }}
+      </button>
       <p *ngIf="isElementVisible">{{ currentDate.toLocaleString('ru-RU') }}</p>
 
       <div *ngIf="!isElementVisible" class="counter">
@@ -31,10 +35,6 @@
         <span>{{ count }}</span>
         <button (click)="incrementCount()">+</button>
       </div>
-
-      <button (click)="toggleElementVisibility()">
-        {{ isElementVisible ? 'Показать кликер' : 'Показать таймер' }}
-      </button>
     </div>
   </header>
 
@@ -94,12 +94,12 @@
       </div>
       <div class="container-task">
         <input
-          class="main-info__control"
+          class="mrg-20 white-text main-info__control"
           type="text"
           [(ngModel)]="inputValue"
-          placeholder="Живой инпут     -------------- >"
+          placeholder="Живой инпут ------------- >"
         />
-        <span class="white-text fs-16">Ваш текст: {{ inputValue }}</span>
+        <span class="mrg-40 white-text fs-16"> {{ inputValue }}</span>
       </div>
     </div>
   </section>
@@ -107,28 +107,40 @@
   <section class="tour-program__section">
     <div class="tour-program__container">
       <div class="tour-program__content">
-        <img class="tour-program__img" src="./images/tour-program_img1.jpg" alt="Tour Program" />
-        <img class="tour-program__img2" src="./images/tour-program_img2.jpg" alt="Tour Program" />
+        <img
+          class="tour-program__img"
+          src="./images/tour-program_img1.jpg"
+          alt="Tour Program"
+          width="350"
+          height="400"
+        />
+        <img
+          class="tour-program__img2"
+          src="./images/tour-program_img2.jpg"
+          alt="Tour Program"
+          width="350"
+          height="400"
+        />
       </div>
 
       <div class="tour-program__info">
-        <h3 class="yellow-text fs-24 semi-bold">о нашем походе</h3>
-        <h2 class="title-info">Исследуйте все горные массивы мира вместе с нами</h2>
+        <h3 class="mini-title">о нашем походе</h3>
+        <h2 class="title-section">Исследуйте все горные массивы мира вместе с нами</h2>
         <p class="semi-bold fs-18 mrg-40">
           Его корни уходят в один фрагмент классической латыни 45 года н.э., то есть более двух
           тысячелетий назад. Ричард МакКлинток, профессор латыни из колледжа Hampden-Sydney, штат
           Вирджиния, взял одно из самых странных слов в Lorem Ipsum, "consectetur"и занялся его
           поисками в классической латинской литературе.
         </p>
-        <button class="main-btn">Программа тура</button>
+        <button class="main-btn" (click)="showInfo()">Программа тура</button>
       </div>
     </div>
   </section>
 
-  <section class="best-program__section">
+  <section class="gray-section">
     <div class="best-program__content">
-      <h3 class="yellow-text fs-24 semi-bold">наше предложение</h3>
-      <h2 class="fs-32 bold">Лучшие программы для тебя</h2>
+      <h3 class="mini-title">наше предложение</h3>
+      <h2 class="title-section">Лучшие программы для тебя</h2>
       <p class="semi-bold fs-18 mrg-40">
         Его корни уходят в один фрагмент классической латыни 45 года н.э., то есть более двух
         тысячелетий назад. Ричард МакКлинток, профессор латыни из колледжа.
@@ -143,14 +155,99 @@
           </div>
         </div>
       }
-      <button class="main-btn">Стоимость программ</button>
+      <button class="main-btn" (click)="showSuccess()">Стоимость программ</button>
     </div>
 
     <div class="imgs-content">
-      <img class="main-icon1" src="./images/drink.jpg" alt="" />
-      <img class="main-icon2" src="./images/man-mount.jpg" alt="" />
-      <img class="main-icon3" src="./images/car-man.jpg" alt="" />
-      <img class="main-icon4" src="./images/scenery.jpg" alt="" />
+      <img class="main-icon1" src="./images/drink.jpg" alt="" width="250" height="250" />
+      <img class="main-icon2" src="./images/man-mount.jpg" alt="" width="250" height="250" />
+      <img class="main-icon3" src="./images/car-man.jpg" alt="" width="250" height="250" />
+      <img class="main-icon4" src="./images/scenery.jpg" alt="" width="250" height="250" />
     </div>
   </section>
+  <section class="directions">
+    <div class="directions__titles">
+      <p class="mini-title">по версии отдыхающих</p>
+      <h2 class="title-section">Популярные направления</h2>
+    </div>
+    <div class="directions__list">
+      @for (direction of directions; track direction.id) {
+        <div class="directions__item">
+          <img
+            class="directions__img"
+            [src]="direction.image"
+            [alt]="direction.name"
+            width="380"
+            height="500"
+          />
+
+          <div class="directions__rating"><span>⭐️</span>{{ direction.rating }}</div>
+
+          <div class="directions__info">
+            <p class="directions__name">{{ direction.name }}</p>
+            <p class="directions__description">{{ direction.description }}</p>
+            <span class="directions__price"> {{ direction.price }} $</span>
+          </div>
+        </div>
+      }
+    </div>
+    <button class="main-btn mrg-80" (click)="showWarning()">Рейтинг направлений</button>
+  </section>
+
+  <section class="travel-blog">
+    <div class="travel-blog__titles">
+      <p class="mini-title">делимся впечатлениями</p>
+      <p class="title-section">Блог о путешествиях</p>
+    </div>
+    <div class="travel-blog__content">
+      @for (blog of blogs; track blog.id) {
+        <div class="travel-blog__item">
+          <img
+            class="travel-blog__img"
+            [src]="blog.image"
+            [alt]="blog.title"
+            width="230"
+            height="280"
+          />
+          <div class="travel-blog__info">
+            <p class="travel-blog__title fs-24 bold">{{ blog.title }}</p>
+            <p class="cursor fs-14 semi-bold mrg-20">{{ blog.description }}</p>
+            <div class="travel-blog__footer">
+              <p class="yellow-text fs-14">{{ blog.date }}</p>
+              <p class="fs-14 bold green-text"><a>Читать статью</a></p>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+    <button class="main-btn mrg-40" (click)="showError()">Другие материалы</button>
+  </section>
+</div>
+
+<div class="messages__container">
+  @for (message of messagesService.messageArray; track message.id) {
+    <ng-container
+      [ngTemplateOutlet]="messageTemplate"
+      [ngTemplateOutletContext]="{ $implicit: message }"
+    ></ng-container>
+  }
+
+  <ng-template #messageTemplate let-message>
+    <div class="message message--{{ message.type }}">
+      <img src="./images/message-icon.png" alt="" width="40px" height="40px" />
+      <div class="message__item">
+        <div class="fs-16 bold">{{ message.type }}</div>
+        <div class="fs-14 semi-bold mrg-5">{{ message.text }}</div>
+      </div>
+      <img
+        (click)="onClose(message.id)"
+        aria-label="Закрыть сообщение"
+        class="message__close"
+        src="./images/delete-button.png"
+        alt=""
+        width="20"
+        height="20"
+      />
+    </div>
+  </ng-template>
 </div>
